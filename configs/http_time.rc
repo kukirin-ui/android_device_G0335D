@@ -1,0 +1,11 @@
+# HTTP 校时（本机 DT 里 qcom,qpnp-rtc-write=0，RTC 不可写，开机时间回 1970）
+# 开机完成后联网校时，失败重试 40 次 / 8 秒一次（约 5 分钟覆盖 WiFi 连接窗口）
+service http_time /system/bin/sh /system/etc/http_time.sh 40 8
+    class main
+    user root
+    group root system
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start http_time
